@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09091d">
+  <title>Un mensaje especial ❤️</title>
+  <style>
+    :root { color-scheme: dark; --pink:#ff6fa8; --soft:#ffd6e7; }
+    * { box-sizing: border-box; }
+    html, body { min-height:100%; margin:0; }
+    body {
+      min-height:100vh; overflow-x:hidden; color:#fff;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(89,68,148,.35), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(168,52,111,.24), transparent 40%),
+        linear-gradient(145deg,#050611,#11102b 55%,#210d27);
+    }
+    #sky { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+    .star {
+      position:absolute; width:2px; height:2px; border-radius:50%;
+      background:#fff; opacity:.6; animation:twinkle 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from {opacity:.15; transform:scale(.7)} to {opacity:1; transform:scale(1.4)} }
+    .moon {
+      position:fixed; width:clamp(65px,12vw,115px); aspect-ratio:1; border-radius:50%;
+      top:7%; right:9%; background:#fff4d4;
+      box-shadow:0 0 35px 12px rgba(255,244,212,.16),0 0 90px rgba(255,244,212,.12);
+      opacity:.85; pointer-events:none;
+    }
+    main {
+      position:relative; z-index:1; min-height:100vh; display:grid; place-items:center;
+      padding:28px 16px;
+    }
+    .screen { width:min(760px,100%); text-align:center; }
+    .panel {
+      padding:clamp(24px,5vw,48px); border:1px solid rgba(255,255,255,.18);
+      border-radius:28px; background:rgba(7,7,23,.62);
+      box-shadow:0 18px 70px rgba(0,0,0,.32),0 0 35px rgba(255,111,168,.10);
+      backdrop-filter:blur(12px);
+    }
+    .eyebrow { color:var(--soft); letter-spacing:.14em; text-transform:uppercase; font:600 .75rem/1.5 Arial,sans-serif; }
+    h1 { font-size:clamp(2rem,7vw,3.5rem); margin:.45em 0 .3em; }
+    p { color:#f8eaf1; font-size:clamp(1rem,2.8vw,1.2rem); line-height:1.75; }
+    .sparkle { color:#ffd5e6; }
+    button {
+      margin-top:20px; border:0; border-radius:999px; padding:16px 28px;
+      background:linear-gradient(110deg,#ff5b98,#d83d85); color:white;
+      font-size:1.05rem; font-weight:700; cursor:pointer;
+      box-shadow:0 8px 28px rgba(255,79,139,.3); transition:transform .18s,filter .18s;
+    }
+    button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    button:active { transform:scale(.97); }
+    button:focus-visible { outline:3px solid white; outline-offset:4px; }
+    #storyScreen, #end { display:none; }
+    #story {
+      min-height:180px; white-space:pre-wrap; font-size:clamp(1rem,2.7vw,1.2rem);
+      line-height:1.9; color:#fff4f8; text-align:center;
+    }
+    #end h2 { font-size:clamp(1.8rem,6vw,2.6rem); margin:.2em 0; }
+    .big-heart { font-size:3.4rem; display:block; margin:8px 0 16px; animation:pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform:scale(1.13); } }
+    .floating-heart {
+      position:fixed; z-index:5; pointer-events:none; color:#ff8ab8;
+      animation:floatUp 1.25s ease-out forwards; text-shadow:0 0 12px #ff6fa8;
+    }
+    @keyframes floatUp { to { transform:translateY(-115px) rotate(18deg) scale(1.7); opacity:0; } }
+    .hint { font:.82rem/1.5 Arial,sans-serif; color:#d9c8d8; margin-top:22px; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <main>
+    <section class="screen panel" id="start">
+      <div class="eyebrow">✨ Un pequeño detalle ✨</div>
+      <h1>Para alguien muy especial</h1>
+      <p>Hay algo bonito que quiero compartir contigo...</p>
+      <button id="go" type="button">❤️ Presiona aquí ❤️</button>
+      <div class="hint">Un mensaje hecho con cariño</div>
+    </section>
+    <section class="screen panel" id="storyScreen" aria-live="polite">
+      <div class="eyebrow">Un mensaje para ti</div>
+      <div id="story"></div>
+      <button id="skip" type="button">Leer todo</button>
+    </section>
+    <section class="screen panel" id="end">
+      <span class="big-heart" aria-hidden="true">❤️</span>
+      <div class="eyebrow">Y recuerda...</div>
+      <h2>Siempre tu presencia</h2>
+      <p>Eres una parte hermosa de todo lo que siento.</p>
+      <p class="sparkle">✨ Gracias por existir ✨</p>
+      <button id="again" type="button">Volver a leer ❤️</button>
+    </section>
+  </main>
+  <script>
+    const sky = document.getElementById("sky");
+    const start = document.getElementById("start");
+    const storyScreen = document.getElementById("storyScreen");
+    const story = document.getElementById("story");
+    const end = document.getElementById("end");
+    const go = document.getElementById("go");
+    const skip = document.getElementById("skip");
+    const again = document.getElementById("again");
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      sky.appendChild(star);
+    }
+    const message = `Mi amor...
+
+No existen palabras suficientes para expresar lo mucho que el amor puede transformar un día.
+
+Desde que llegaste a mi vida descubrí que el corazón también puede sentirse en casa.
+
+Amo tu forma de ser, tu sensibilidad, tu fuerza y la manera en que conviertes lo cotidiano en algo especial.
+
+Quiero que nunca olvides lo importante que eres.
+
+Gracias por cada momento, por cada sonrisa y por cada instante compartido.
+
+Deseo que la vida te regale muchas razones para sonreír.
+
+Porque para mí eres alguien único.
+
+Gracias por existir.
+
+Te llevo siempre en un lugar muy especial de mi corazón. ❤️`;
+    let timer = null;
+    let index = 0;
+    function showEnd() {
+      clearInterval(timer);
+      storyScreen.style.display = "none";
+      end.style.display = "block";
+    }
+    function revealMessage() {
+      clearInterval(timer);
+      story.textContent = message;
+      skip.style.display = "none";
+      setTimeout(showEnd, 3500);
+    }
+    function begin() {
+      clearInterval(timer);
+      start.style.display = "none";
+      end.style.display = "none";
+      storyScreen.style.display = "block";
+      story.textContent = "";
+      skip.style.display = "inline-block";
+      index = 0;
+      timer = setInterval(() => {
+        story.textContent += message[index];
+        index++;
+        if (index >= message.length) {
+          clearInterval(timer);
+          setTimeout(showEnd, 1600);
+        }
+      }, 32);
+    }
+    go.addEventListener("click", begin);
+    skip.addEventListener("click", revealMessage);
+    again.addEventListener("click", () => {
+      end.style.display = "none";
+      start.style.display = "block";
+    });
+    document.addEventListener("pointerdown", (event) => {
+      for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = "♥";
+        heart.style.left = (event.clientX + Math.random() * 34 - 17) + "px";
+        heart.style.top = (event.clientY + Math.random() * 24 - 12) + "px";
+        heart.style.fontSize = (16 + Math.random() * 15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1300);
+      }
+    });
+  </script>
+</body>
+</html>
