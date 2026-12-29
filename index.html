@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100b2b">
-<title>Un universo para ti 💗</title>
+<title>Un universo para Alanís 💗</title>
 <style>
 :root{--pink:#ff8fbd;--rose:#d94e78;--ink:#fff4fa;--night:#090817}
 *{box-sizing:border-box}
@@ -12,7 +12,7 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0,#33204e 0,#14102d 42%,#080713 100%);overflow-x:hidden}
 button{font:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:20;padding:12px 14px;background:#090817d9;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}
-.brand{text-align:center;font-size:clamp(1.15rem,4vw,1.7rem);color:#ffd5e7}
+.welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#55213d,#1b1024 62%,#080713);transition:opacity .5s,visibility .5s}.welcome.hidden{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{width:min(100%,520px);padding:30px 22px;text-align:center;border:2px solid #d9b77d;border-radius:24px;background:#32172a;box-shadow:0 0 35px #ed679c38}.welcome-card h1{color:#ffd3e3}.welcome-card p{color:#f7d9e7;line-height:1.6}.welcome-card button{margin-top:12px;border:2px solid #d9b77d;border-radius:12px;padding:14px 24px;background:linear-gradient(120deg,#ed679c,#a83d83);color:white;font-weight:bold}.brand{text-align:center;font-size:clamp(1.15rem,4vw,1.7rem);color:#ffd5e7}
 nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 nav button,.action{border:1px solid #ffb5d0a6;border-radius:999px;background:#ffffff10;color:white;padding:9px 14px}
 nav button[aria-pressed=true],.action.primary{background:linear-gradient(120deg,#ed679c,#a83d83);border-color:transparent}
@@ -59,8 +59,9 @@ footer{text-align:center;color:#bba9c7;font:12px Arial,sans-serif;padding:30px 1
 </style>
 </head>
 <body>
+<div class="welcome" id="welcome"><div class="welcome-card"><div style="font-size:2.2rem">♡ ✨ ♡</div><h1>Un universo para Alanís</h1><p>Una pequeña sorpresa hecha con cariño, para alguien especial.</p><button id="welcomeStart" type="button">Toca acá, Alanís ♡</button></div></div>
 <header>
-  <div class="brand">♡ Un universo para ti ♡</div>
+  <div class="brand">♡ Un universo para Alanís ♡</div>
   <nav aria-label="Secciones">
     <button data-tab="galaxia" aria-pressed="true">🌌 Galaxia</button>
     <button data-tab="cuento" aria-pressed="false">📖 Nuestro cuento</button>
@@ -69,8 +70,8 @@ footer{text-align:center;color:#bba9c7;font:12px Arial,sans-serif;padding:30px 1
 </header>
 <main>
 <section class="panel active" id="galaxia">
-  <h1>Galaxy de Amor ✨</h1>
-  <p class="lead">Hay detalles que no necesitan hacer ruido para ser especiales. Este pequeño universo guarda una sorpresa hecha con cariño.</p>
+  <h1>Galaxy de Amor para Alanís ✨</h1>
+  <p class="lead">Hay detalles que no necesitan hacer ruido para ser especiales. Este pequeño universo guarda una sorpresa hecha con cariño para Alanís.</p>
   <div id="sky" aria-label="Un corazón brillante rodeado de estrellas">
     <div id="heart" aria-hidden="true">♥</div>
   </div>
@@ -101,8 +102,8 @@ footer{text-align:center;color:#bba9c7;font:12px Arial,sans-serif;padding:30px 1
 </section>
 
 <section class="panel" id="rosa">
-  <h1>Una rosa para ti 🌹</h1>
-  <p class="lead">Mira lo que el osito preparó especialmente para ti.</p>
+  <h1>Una rosa para Alanís 🌹</h1>
+  <p class="lead">Mira lo que el osito preparó especialmente para Alanís.</p>
   <div class="card rose-card">
     <div class="rose-stage">
       <svg class="rose-svg" id="roseSvg" viewBox="0 0 300 330" role="img" aria-label="Una rosa roja creciendo">
@@ -127,6 +128,7 @@ footer{text-align:center;color:#bba9c7;font:12px Arial,sans-serif;padding:30px 1
 </main>
 <footer>Hecho con cariño, una estrella y una rosa a la vez. 💗</footer>
 <script>
+document.getElementById('welcomeStart').addEventListener('click',()=>document.getElementById('welcome').classList.add('hidden'));
 const tabs=[...document.querySelectorAll('[data-tab]')];
 tabs.forEach(btn=>btn.addEventListener('click',()=>{
   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
